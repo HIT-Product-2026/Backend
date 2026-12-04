@@ -36,6 +36,8 @@ build/
 .env
 minIO_db/
 src/main/resources/lockly-fcm-firebase-adminsdk-fbsvc-59f4582a60.json
+src/main/resources/lockly-fcm-firebase.json
+secrets/
 
 src/main/resources/application.properties
 

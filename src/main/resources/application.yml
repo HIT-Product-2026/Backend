@@ -34,8 +34,8 @@ spring:
   mail:
     host: smtp.gmail.com
     port: 587
-    username: ntdnqb2006@gmail.com
-    password: xrmw ndlx xecf oxku
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
     properties:
       mail:
         smtp:
@@ -57,6 +57,15 @@ spring:
     port: ${RABBITMQ_PORT:5672}
     username: ${RABBITMQ_USERNAME:guest}
     password: ${RABBITMQ_PASSWORD:guest}
+    listener:
+      simple:
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 2s
+          multiplier: 2
+          max-interval: 10s
 
   flyway:
     enabled: true
@@ -91,7 +100,7 @@ management:
       enabled: true
 
 jwt:
-  secret: ${JWT_SECRET:lockly-super-secret-key-must-be-at-least-32-characters-long}
+  secret: ${JWT_SECRET}
   access:
     expiration_time: ${JWT_ACCESS_EXPIRATION:12960000000}
   refresh:
